@@ -4,6 +4,20 @@ All notable changes to the "proto-navigation" extension will be documented in th
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.2.11] – 2026-11-10
+
+### Security
+- Upgraded `fast-uri` override to `^4.2.3` (from `^4.1.4`, dev-only transitive via `webpack` → `schema-utils` → `ajv`) — latest release — to remediate six advisories (Dependabot: CVE-2026-110725, CVE-2026-110095, CVE-2026-110180, CVE-2026-110306):
+  - GHSA-hrr3-gc8f-f4qj — inconsistent host case normalization via percent-encoded octets
+  - GHSA-jvvf-x445-j334 — mailto header injection via percent-encoded field-name desynchronization
+  - GHSA-w74x-v6f9-j3xg — URI scheme spoofing via percent-encoded scheme decoding
+  - GHSA-xhq7-xmqj-769h — improper path equivalence in relative reference normalization
+  - GHSA-wjr9-j795-jxcr — host confusion via unchecked WHATWG host canonicalization
+  - GHSA-333x-w4r6-6crp — scheme injection via an unescaped first-segment colon in suffix references
+- Upgraded `brace-expansion` override to `^2.1.7` (from `^2.1.4`, dev-only), now scoped as `brace-expansion@<3` so `minimatch@11` can keep its own `brace-expansion@5`. Remediates GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p (high, DoS).
+- Upgraded `serialize-javascript` override to `^7.1.4` (from `^7.0.5`, dev-only via `mocha`) to remediate GHSA-m5mm-p8h7-m29v (XSS via unescaped `</script`).
+- Added scoped overrides `glob@>=9` → `^14.0.4` and `minimatch@>=7` → `^11.0.5` (dev-only via `@vscode/test-cli`, `mocha`, `c8`, `@typescript-eslint/typescript-estree`) to remediate GHSA-3g3m-2fjr-6pw4 (glob AbortSignal bypass) and GHSA-g3hv-75wg-m249 (minimatch globparts DoS). `eslint@8`'s `minimatch@3` / `glob@7` are untouched. `npm audit` now reports 0 vulnerabilities; verified with `npm run lint`, `npm run package`, and `npm test` (31/31 passing).
+
 ## [0.2.10] – 2026-09-17
 
 ### Security
