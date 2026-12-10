@@ -4,6 +4,16 @@ All notable changes to the "proto-navigation" extension will be documented in th
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.2.12] – 2026-12-10
+
+### Security
+- Upgraded `protobufjs` to `^7.6.6` (from `^7.6.5`, declared runtime dependency; not imported by `src/`) to remediate GHSA-vr58-973w-rrxh (unbounded recursion in `Any.fromObject`) and GHSA-85hq-9rm8-3w8q (malformed input decoded across field/message boundaries).
+- Added override `cross-spawn` → `^7.1.1` (dev-only via `eslint`, `webpack-cli`, `c8`; resolves `7.1.2`) to remediate GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, and GHSA-w3gc-668g-rf8f — Windows command/argument injection when spawning batch files.
+- Raised scoped overrides `glob@>=9` → `^14.0.6` (resolves `14.0.9`) and `minimatch@>=7` → `^11.0.8` (resolves `11.0.12`) to remediate GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g (glob `ignore` handling) and GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 (minimatch).
+- Added override `rimraf@<4` → `^6.1.4` (dev-only via `eslint@8` → `file-entry-cache` → `flat-cache`) so the last `glob@7` copy is dropped; `flat-cache` only calls `require('rimraf').sync(file, { glob: false })`, which rimraf 6 still exports — smoke-tested.
+- Added override `terser` → `^5.51.3` (dev-only via `terser-webpack-plugin`; resolves `5.51.4`) to remediate GHSA-6jpm-p5cq-9q44 (input sourcemap `sourcesContent` leak).
+- `npm audit` now reports 0 vulnerabilities; verified with `npm run lint`, `npm run package`, and `npm test` (31/31 passing).
+
 ## [0.2.11] – 2026-11-10
 
 ### Security

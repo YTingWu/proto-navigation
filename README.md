@@ -8,6 +8,7 @@
 
 ## 📦 Release Notes
 
+- **v0.2.12** — Upgraded `protobufjs` to `7.6.6`, plus overrides for `cross-spawn` `7.1.1` (critical, Windows command injection), `glob` `14.0.6`, `minimatch` `11.0.8`, `rimraf` `6.1.4`, `terser` `5.51.3`. `npm audit` clean.
 - **v0.2.11** — Upgraded `fast-uri` override to `4.2.3` (6 URI-parsing advisories), plus `brace-expansion` `2.1.7`, `serialize-javascript` `7.1.4`, `glob` `14.0.4`, `minimatch` `11.0.5`. All devDependency transitive fixes; `npm audit` clean.
 - **v0.2.10** — Upgraded `js-yaml` override to `5.4.2` (from `4.3.1`, CVE-2026-84375, high — quadratic-CPU DoS via empty merge-key mappings). Dev-only transitive fix via `eslint`/`mocha`.
 - **v0.2.9** — Upgraded `fast-uri` override to `4.x` latest (4 SSRF/host-confusion advisories) and added `browserslist` override `4.28.7+` (2 DoS advisories). All devDependency transitive fixes.

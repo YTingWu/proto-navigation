@@ -231,17 +231,37 @@
       <h2 class="text-xl font-bold text-center mb-6">Release History</h2>
       <div class="space-y-2">
 
-        <!-- v0.2.11 -->
+        <!-- v0.2.12 -->
         <div class="bg-card border border-accent rounded-xl overflow-hidden">
           <button class="cl-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="true">
             <div class="flex items-center gap-3 flex-wrap">
-              <span class="text-xs font-mono bg-brand/20 text-brand px-2 py-0.5 rounded">v0.2.11</span>
-              <span class="text-sm font-medium text-text-primary">Security patch: fast-uri 4.2.3 and dev-tooling advisories</span>
-              <span class="text-xs text-text-secondary">2026-11-10</span>
+              <span class="text-xs font-mono bg-brand/20 text-brand px-2 py-0.5 rounded">v0.2.12</span>
+              <span class="text-sm font-medium text-text-primary">Security patch: protobufjs 7.6.6, cross-spawn and glob/minimatch advisories</span>
+              <span class="text-xs text-text-secondary">2026-12-10</span>
             </div>
             <svg class="cl-chevron w-4 h-4 text-text-secondary transition-transform duration-200 rotate-180 shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="cl-body px-5 pb-4 text-sm text-text-secondary">
+            <p class="text-xs font-semibold uppercase tracking-wider text-yellow-400 mb-1">Security</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Upgraded <code class="text-brand">protobufjs</code> to <code class="text-brand">^7.6.6</code> to remediate unbounded recursion in <code class="text-brand">Any.fromObject</code> and malformed-input decoding across field boundaries.</li>
+              <li>Added override <code class="text-brand">cross-spawn</code> → <code class="text-brand">^7.1.1</code> to remediate a critical Windows command-injection advisory (plus two related injection advisories).</li>
+              <li>Raised <code class="text-brand">glob@&gt;=9</code> → <code class="text-brand">^14.0.6</code> and <code class="text-brand">minimatch@&gt;=7</code> → <code class="text-brand">^11.0.8</code>; added <code class="text-brand">rimraf@&lt;4</code> → <code class="text-brand">^6.1.4</code> to drop the last <code class="text-brand">glob@7</code>, and <code class="text-brand">terser</code> → <code class="text-brand">^5.51.3</code> (sourcemap source leak). <code class="text-brand">npm audit</code> now reports 0 vulnerabilities.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- v0.2.11 -->
+        <div class="bg-card border border-accent rounded-xl overflow-hidden">
+          <button class="cl-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="text-xs font-mono bg-accent/60 text-text-secondary px-2 py-0.5 rounded">v0.2.11</span>
+              <span class="text-sm font-medium text-text-primary">Security patch: fast-uri 4.2.3 and dev-tooling advisories</span>
+              <span class="text-xs text-text-secondary">2026-11-10</span>
+            </div>
+            <svg class="cl-chevron w-4 h-4 text-text-secondary transition-transform duration-200 shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="cl-body hidden px-5 pb-4 text-sm text-text-secondary">
             <p class="text-xs font-semibold uppercase tracking-wider text-yellow-400 mb-1">Security</p>
             <ul class="list-disc list-inside space-y-1">
               <li>Upgraded <code class="text-brand">fast-uri</code> override to <code class="text-brand">^4.2.3</code> (from <code class="text-brand">^4.1.4</code>, latest release) to remediate six URI-parsing advisories — host case normalization, mailto header injection, scheme spoofing, path equivalence, WHATWG host confusion, and suffix-reference scheme injection.</li>
@@ -546,7 +566,7 @@
   <!-- Footer -->
   <footer class="border-t border-accent">
     <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-text-secondary">
-      <div>Proto Navigation v0.2.11 &middot; MIT License</div>
+      <div>Proto Navigation v0.2.12 &middot; MIT License</div>
       <div class="flex gap-6">
         <a href="https://github.com/YTingWu/proto-navigation" target="_blank" rel="noopener" class="hover:text-text-primary transition">GitHub</a>
         <a href="https://marketplace.visualstudio.com/items?itemName=BruceWu.proto-navigation" target="_blank" rel="noopener" class="hover:text-text-primary transition">Marketplace</a>
