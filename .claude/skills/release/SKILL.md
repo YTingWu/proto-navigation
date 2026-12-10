@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Run the full release checklist for proto-navigation: build, test, version bump, CHANGELOG, README, public/index.html (footer + releases accordion), and public/sitemap.xml lastmod. Trigger with /release."
+description: "Run the full release checklist for proto-navigation: build, test, version bump, CHANGELOG, README, public/index.html (footer + releases accordion), public/sitemap.xml lastmod, then commit, push, and push the vX.Y.Z tag that triggers the Marketplace publish. Trigger with /release."
 ---
 
 # Release Checklist
@@ -126,6 +126,23 @@ If `<lastmod>` is missing, add it directly after `<loc>`.
 
 ---
 
+## 9. Commit, Push, and Tag (publishes to the Marketplace)
+
+Pushing `master` does **not** publish. `.github/workflows/ci.yml` runs the `publish` job (`vsce publish`) only for tags matching `v*`. Without a tag the release never reaches the Marketplace (v0.2.11 sat unpublished for a month because of this).
+
+1. Commit the release changes on `master`.
+2. **Always remind the user that a tag push is required to publish**, and ask for approval before pushing (it is public and irreversible):
+   ```bash
+   git push origin master
+   git tag -a vX.Y.Z <release-commit> -m "vX.Y.Z"   # annotated, on the release commit
+   git push origin vX.Y.Z
+   ```
+3. Watch the run: `gh run list --branch vX.Y.Z --limit 1`, then `gh run watch <id> --exit-status`. Both `build` and `publish` must succeed.
+4. Confirm with `npx -y @vscode/vsce show BruceWu.proto-navigation` (the Marketplace can lag a few minutes).
+5. If an earlier version was never tagged (`git tag` vs `package.json` history), push the tags one at a time, waiting for each run to finish, so publishes don't race.
+
+---
+
 ## Checklist Summary
 
 - [ ] `npm run compile` passes
@@ -136,3 +153,6 @@ If `<lastmod>` is missing, add it directly after `<loc>`.
 - [ ] `public/index.html` footer version updated
 - [ ] `public/index.html` Releases accordion updated (new entry at top, previous entry collapsed)
 - [ ] `public/sitemap.xml` `<lastmod>` updated to the release date
+- [ ] Release committed and `master` pushed
+- [ ] `vX.Y.Z` tag pushed (user reminded and approved); CI `publish` job succeeded
+- [ ] Marketplace shows the new version
